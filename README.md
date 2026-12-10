@@ -1,31 +1,43 @@
 # Course Schedule Formatter
 
-## Overview
-This project reads course registration data, cleans and formats each field, detects scheduling conflicts, and outputs a structured course schedule.
+A Python program that takes messy course registration input, cleans it up, and prints a formatted schedule with a conflict check. I wrote it for my CS course to practice string handling and loops.
 
-## Features
-- Parses user input using `|`
-- Cleans course codes, titles, and rooms
-- Expands day abbreviations (MW → Monday/Wednesday)
-- Standardizes time format (9:00am → 9:00 AM)
-- Detects scheduling conflicts
-- Outputs a formatted schedule
+## Input
 
-## How to Run
-```bash
-python course_schedule_formatter.py
+Type one course per line in this format, and type `DONE` when you're finished:
 
-Enter course data in this format:
-
+```
 code|title|days|time|room
+```
 
-Type DONE when finished.
+Example line (made-up course): `csc 101|intro to programming|mw|9:00am|room 204`
 
-Project Background
+## What it cleans up
 
-This project was originally completed as part of a Computer Science course and later refined for portfolio use.
+- **Course code:** `engl 331` becomes `ENGL 331`.
+- **Title and room:** each word gets capitalized.
+- **Days:** compressed codes expand to full names, so `MW` becomes Monday/Wednesday (T is Tuesday and R is Thursday).
+- **Time:** `9:00am` becomes `9:00 AM`.
 
-Future Improvements
-Add input validation
-Improve user interaction
-Convert logic into functions
+## What it prints
+
+1. Every course, one field per line.
+2. A count of the total courses.
+3. A conflict report.
+4. A fixed-width table that's ready to print, with the days shortened to Mon, Tue, and so on.
+
+## How conflicts are found
+
+It compares every pair of courses. If two courses share a day and have the same start time, it reports them. It only catches courses that start at the same time, not ones that overlap partway through, so that's something I'd improve.
+
+## Run it
+
+```
+python course_schedule_formatter.py
+```
+
+## Ideas for next
+
+- Check for overlapping times, not just identical start times.
+- Add input validation so a bad line doesn't crash it.
+- Break the logic into functions.
